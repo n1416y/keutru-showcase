@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="keutru. is an experimental quantitative trading and engineering project exploring data, timing and execution through synthetic examples.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="keutru.">
+<meta property="og:description" content="Trading ideas. Tested against reality. An experimental quantitative trading and engineering project.">
+<meta name="twitter:card" content="summary">
+<title>keutru.</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="simulator.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="./" aria-label="keutru home"><img src="mark.svg" alt="">keutru<span>.</span></a>
+  <nav aria-label="Sections"><a href="#pipeline">System</a><a href="#lab">Simulator</a><a href="#timeline">Timeline</a><a href="#lessons">Lessons</a></nav>
+</header>
+<main id="main">
+<section class="hero wrap">
+  <div class="intro">
+    <p class="eyebrow">An experimental quantitative trading project</p>
+    <h1>Trading ideas.<br>Tested against <em>reality.</em></h1>
+    <p>Can a promising signal survive late data, uncertain timing, execution costs, and operational risk? keutru. explores the engineering needed to find out.</p>
+    <a class="primary" href="#lab">Try the synthetic simulator <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="tape">
+    <p class="eyebrow">Illustrative decision sequence</p>
+    <div><span>01</span><p><b>Event occurs</b><small>The source records a timestamp.</small></p></div>
+    <div><span>02</span><p><b>Message arrives</b><small>The observer sees it for the first time.</small></p></div>
+    <div><span>03</span><p><b>Decision is due</b><small>Only the received information is in scope.</small></p></div>
+    <p class="tape-note">Source time and receipt time answer different questions.</p>
+  </div>
+</section>
+
+<section id="pipeline" class="wrap section">
+  <div class="section-title"><p class="eyebrow">System architecture</p><h2>From feed to decision</h2><p>Open a stage to see what it must establish.</p></div>
+  <div class="pipeline">
+    <details open><summary>Market-data acquisition</summary><p>Record the approved feed, received message boundaries, gaps, and disconnects.</p></details>
+    <details><summary>Data integrity</summary><p>Keep provenance, revision order, and durable evidence of what was observed.</p></details>
+    <details><summary>Research and backtesting</summary><p>Predefine hypotheses, preserve a holdout, and make the assumptions reproducible.</p></details>
+    <details><summary>Causal validation</summary><p>Verify inputs were actually available when each decision would be due.</p></details>
+    <details><summary>Execution engineering</summary><p>Exercise fill assumptions, reconciliation, and failures in isolated tests.</p></details>
+    <details><summary>Risk controls</summary><p>Bound exposure, prove stop behavior, and refuse ambiguous state.</p></details>
+    <details><summary>Deployment governance</summary><p>Keep research, paper trading, and permission to deploy capital as distinct decisions.</p></details>
+  </div>
+</section>
+
+<section id="lab" class="wrap section">
+  <div class="section-title"><p class="eyebrow">Synthetic experiment</p><h2>What changes when execution gets harder?</h2><p>Adjust one assumption or combine several. Both paths share a fixed synthetic sequence. The reference uses instant, complete data and zero trading costs.</p></div>
+  <div class="lab-grid">
+    <form class="controls" id="inputs">
+      <label for="latency">Latency <output for="latency">150 ms</output></label><input id="latency" type="range" min="0" max="1200" step="25" value="150">
+      <label for="cost">Transaction cost <output for="cost">3 bp</output></label><input id="cost" type="range" min="0" max="30" value="3">
+      <label for="slippage">Slippage <output for="slippage">3 bp</output></label><input id="slippage" type="range" min="0" max="30" value="3">
+      <label for="missing">Missing or late observations <output for="missing">8%</output></label><input id="missing" type="range" min="0" max="50" value="8">
+      <label for="size">Position size <output for="size">40%</output></label><input id="size" type="range" min="10" max="100" step="5" value="40">
+      <label class="mode" for="mode">Position sizing basis</label><select id="mode"><option value="fixed">Fixed starting capital</option><option value="compound">Compound with equity</option></select>
+      <button type="reset">Reset assumptions</button>
+    </form>
+    <div class="chart-card">
+      <div class="legend"><span><i class="dot synthetic"></i> With assumptions</span><span><i class="dot reference"></i> Reference</span></div>
+      <canvas id="chart" role="img" aria-label="Synthetic equity paths. Numeric summaries follow."></canvas>
+      <div class="metrics" id="metrics" aria-live="polite"><div><small>Ending index</small><b id="ending">–</b></div><div><small>Max drawdown</small><b id="drawdown">–</b></div><div><small>Skipped steps</small><b id="skipped">–</b></div></div>
+      <p class="caption">Illustrative equity index starts at 100. Entirely synthetic, for education only. The output is independent of any trading strategy or historical result.</p>
+      <noscript><p>Enable JavaScript to interact with the simulator.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section id="timeline" class="wrap section">
+  <div class="section-title"><p class="eyebrow">Engineering timeline</p><h2>What has been demonstrated</h2></div>
+  <div class="timeline">
+    <article><time datetime="2026-11">Nov 2026</time><div><h3>Design and offline tests</h3><p>Documented source requirements and exercised the capture and replay path with synthetic fixtures.</p></div><span class="tag">Offline</span></article>
+    <article><time datetime="2026-11">Nov 2026</time><div><h3>Authenticated synthetic feed</h3><p>Completed a supervised provider test using synthetic messages.</p></div><span class="tag">Synthetic</span></article>
+    <article><time datetime="2026-11-18">Nov 18, 2026</time><div><h3>Real market-data diagnostic</h3><p>Authentication and subscription acknowledgment succeeded. A WebSocket check stopped the run. Shutdown and restoration verified.</p></div><span class="tag warn">Incomplete</span></article>
+    <article><time datetime="2026-11-18">Nov 18, 2026</time><div><h3>Transport follow-up</h3><p>Improved decoder handling and fault diagnostics. Qualified the changes offline.</p></div><span class="tag">Offline</span></article>
+    <article><span>Open</span><div><h3>Research, paper, and live gates</h3><p>Research data admission, source compatibility, paper qualification, live trading, and live profitability remain unverified.</p></div><span class="tag open">Open</span></article>
+  </div>
+  <p class="text-links"><a href="https://github.com/n1416y/keutru-showcase/blob/main/docs/milestones.md">Milestone tracker ↗</a><a href="https://github.com/n1416y/keutru-showcase/blob/main/docs/development-log.md">keutru Development Log ↗</a></p>
+</section>
+
+<section id="lessons" class="wrap section">
+  <div class="section-title"><p class="eyebrow">Lessons learned</p><h2>The backtest is only one test.</h2></div>
+  <div class="lessons">
+    <article><h3>Availability is evidence</h3><p>Provider timestamps help describe events. Local receipt establishes what the observer could use.</p></article>
+    <article><h3>Replay has a boundary</h3><p>A reproducible observed record can still have upstream gaps. Preserve that uncertainty.</p></article>
+    <article><h3>Clean stops matter</h3><p>A failed run should leave an intelligible record, exit cleanly, and avoid ambiguous activity.</p></article>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a class="wordmark" href="./">keutru<span>.</span></a><p>From French <i>verlan</i> for <i>truc</i>, “thing.”</p><a href="https://github.com/n1416y/keutru-showcase">GitHub ↗</a></footer>
+</body>
+</html>
